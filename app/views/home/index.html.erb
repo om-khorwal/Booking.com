@@ -1,0 +1,29 @@
+<div class="p-8">
+  <div class="flex justify-between">
+    <h1 class="text-3xl font-bold mb-6 ">Available Services</h1>
+    <% if !user_signed_in?%>
+   <%= button_to "Sign In", new_user_session_path, method: :get, class:"bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700" %>
+   <%end%>
+  </div>
+  
+  <div class="mb-6">
+    <% if user_signed_in? %>
+  <%= link_to "Dashboard", dashboard_path,
+    class: "bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700" %>
+<% end %>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <% @services.each do |service| %>
+      <div class="bg-white shadow-md rounded-lg p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold"><%= service.name %></h2>
+        <p class="text-gray-600 mt-2"><%= truncate(service.description, length: 100) %></p>
+        <p class="text-lg font-bold text-green-600 mt-4">$<%= service.price %></p>
+        <p class="text-sm text-gray-500 mt-1">By: <%= service.user.name || service.user.email %></p>
+        <%= link_to "View Details", service_path(service),
+          class: "mt-4 inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700" %>
+      </div>
+    <% end %>
+  </div>
+
+</div>

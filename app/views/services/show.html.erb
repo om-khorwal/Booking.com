@@ -1,0 +1,12 @@
+<div class="max-w-lg mx-auto bg-white p-6">
+  <h2 class="text-2xl font-semibold"><%= @service.name %></h2>
+  <p class="text-gray-700 mt-2"><%= @service.description %></p>
+  <p class="text-lg font-bold text-green-600 mt-4">$<%= @service.price %></p>
+  <p class="text-sm text-gray-500 mt-1">By: <%= @service.user.name || @service.user.email %></p>
+<% if user_signed_in? && @service.user == current_user %>
+  <%= button_to "Delete", service_path(@service), method: :delete,
+      data: { confirm: "Are you sure?" },
+      class: "bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 mt-2" %>
+<% end %>
+
+</div>
